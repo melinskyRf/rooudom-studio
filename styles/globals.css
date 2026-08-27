@@ -1,0 +1,39 @@
+/* ── Global typography & base tweaks ────────────────────
+   theme.css tokens (colors, radius, font-size, weights) are intentionally
+   left untouched per the project plan. We only set the font-family here,
+   which is safe to do outside theme.css. */
+
+body {
+  font-family: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Ensure the Fabric.js canvas container and layers are fully transparent and responsive */
+.canvas-container,
+.lower-canvas,
+.upper-canvas {
+  background-color: transparent !important;
+  background: transparent !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Tighten headings so the heavy uppercase display weight reads tighter */
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+/* Custom marquee keyframes — reused by text dividers on the home page */
+@keyframes marquee-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* Header announcement bar marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
